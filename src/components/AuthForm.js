@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -14,48 +17,120 @@ const AuthForm = ({
   onSubmit,
   switchText,
   onSwitchPress,
+  showNameField = false,
+  isLoading = false,
+  errorMessage = "",
 }) => {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [localError, setLocalError] = useState("");
+
+  const handleSubmit = () => {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+
+    if (showNameField && !trimmedName) {
+      setLocalError("Please enter your name.");
+      return;
+    }
+    if (!trimmedEmail || !password) {
+      setLocalError("Please enter your email and password.");
+      return;
+    }
+
+    setLocalError("");
+    onSubmit({
+      name: trimmedName,
+      email: trimmedEmail,
+      password,
+    });
+  };
+
+  const displayedError = localError || errorMessage;
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        <Text style={styles.title}>{title}</Text>
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <View>
+          <Text style={styles.title}>{title}</Text>
 
-        <Text style={styles.label}>Email</Text>
-        <TextInput
-          style={styles.input}
-          value={email}
-          onChangeText={setEmail}
-          placeholder="you@example.com"
-          autoCapitalize="none"
-          autoCorrect={false}
-          keyboardType="email-address"
-        />
+          {showNameField ? (
+            <>
+              <Text style={styles.label}>Name</Text>
+              <TextInput
+                style={styles.input}
+                value={name}
+                onChangeText={(text) => {
+                  setName(text);
+                  if (localError) setLocalError("");
+                }}
+                placeholder="Your name"
+                autoCapitalize="words"
+                autoCorrect={false}
+                editable={!isLoading}
+              />
+            </>
+          ) : null}
 
-        <Text style={styles.label}>Password</Text>
-        <TextInput
-          style={styles.input}
-          value={password}
-          onChangeText={setPassword}
-          placeholder="Password"
-          autoCapitalize="none"
-          autoCorrect={false}
-          secureTextEntry
-        />
+          <Text style={styles.label}>Email</Text>
+          <TextInput
+            style={styles.input}
+            value={email}
+            onChangeText={(text) => {
+              setEmail(text);
+              if (localError) setLocalError("");
+            }}
+            placeholder="you@example.com"
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="email-address"
+            editable={!isLoading}
+          />
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => onSubmit(email, password)}
-        >
-          <Text style={styles.buttonText}>{submitLabel}</Text>
-        </TouchableOpacity>
+          <Text style={styles.label}>Password</Text>
+          <TextInput
+            style={styles.input}
+            value={password}
+            onChangeText={(text) => {
+              setPassword(text);
+              if (localError) setLocalError("");
+            }}
+            placeholder="Password"
+            autoCapitalize="none"
+            autoCorrect={false}
+            secureTextEntry
+            editable={!isLoading}
+          />
 
-        <TouchableOpacity onPress={onSwitchPress} style={styles.linkContainer}>
-          <Text style={styles.linkText}>{switchText}</Text>
-        </TouchableOpacity>
-      </View>
+          {displayedError ? (
+            <Text style={styles.errorText}>{displayedError}</Text>
+          ) : null}
+
+          <TouchableOpacity
+            style={[styles.button, isLoading && styles.buttonDisabled]}
+            onPress={handleSubmit}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <ActivityIndicator color="#ffffff" />
+            ) : (
+              <Text style={styles.buttonText}>{submitLabel}</Text>
+            )}
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={onSwitchPress}
+            style={styles.linkContainer}
+            disabled={isLoading}
+          >
+            <Text style={styles.linkText}>{switchText}</Text>
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };
@@ -92,12 +167,20 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     backgroundColor: "#f8fafc",
   },
+  errorText: {
+    color: "#dc2626",
+    fontSize: 14,
+    marginBottom: 12,
+  },
   button: {
     backgroundColor: "#2563eb",
     borderRadius: 8,
     paddingVertical: 14,
     alignItems: "center",
     marginTop: 8,
+  },
+  buttonDisabled: {
+    opacity: 0.7,
   },
   buttonText: {
     color: "#ffffff",

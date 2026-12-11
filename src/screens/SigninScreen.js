@@ -1,17 +1,20 @@
 import React from "react";
 import AuthForm from "../components/AuthForm";
-import { useAppContext } from "../context/AppContext";
+import { useLoginMutation } from "../store/api/authApi";
+import { getApiErrorMessage } from "../utils/getApiErrorMessage";
 
 const SigninScreen = ({ navigation }) => {
-  const { signIn } = useAppContext();
+  const [login, { isLoading, error }] = useLoginMutation();
 
   return (
     <AuthForm
       title="Sign In to Tracks"
       submitLabel="Sign In"
-      onSubmit={(email) => signIn(email)}
+      onSubmit={({ email, password }) => login({ email, password })}
       switchText="Don't have an account? Sign up instead"
       onSwitchPress={() => navigation.navigate("Signup")}
+      isLoading={isLoading}
+      errorMessage={getApiErrorMessage(error)}
     />
   );
 };

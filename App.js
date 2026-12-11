@@ -1,14 +1,20 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
-import { Provider } from "react-redux";
+import { Provider, useDispatch, useSelector } from "react-redux";
 
 import { store } from "./src/store/store";
-import { AppProvider, useAppContext } from "./src/context/AppContext";
+import {
+  hydrateAuth,
+  selectIsAuthHydrated,
+  selectIsSignedIn,
+} from "./src/store/authSlice";
+import { AppProvider } from "./src/context/AppContext";
 import AccountScreen from "./src/screens/AccountScreen";
 import SigninScreen from "./src/screens/SigninScreen";
 import SignupScreen from "./src/screens/SignupScreen";
@@ -84,7 +90,21 @@ const MainFlow = () => (
 );
 
 const RootNavigator = () => {
-  const { isSignedIn } = useAppContext();
+  const dispatch = useDispatch();
+  const isSignedIn = useSelector(selectIsSignedIn);
+  const isHydrated = useSelector(selectIsAuthHydrated);
+
+  useEffect(() => {
+    dispatch(hydrateAuth());
+  }, [dispatch]);
+
+  if (!isHydrated) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#2563eb" />
+      </View>
+    );
+  }
 
   return (
     <NavigationContainer>
@@ -92,6 +112,15 @@ const RootNavigator = () => {
     </NavigationContainer>
   );
 };
+
+const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#ffffff",
+  },
+});
 
 export default function App() {
   return (

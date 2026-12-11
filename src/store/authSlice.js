@@ -14,9 +14,7 @@ export const hydrateAuth = createAsyncThunk("auth/hydrateAuth", async () => {
 /**
  * Saves the JWT token to device storage and updates Redux auth state.
  */
-export const persistSession = createAsyncThunk(
-  "auth/persistSession",
-  async ({ token, user = null }) => {
+export const persistSession = createAsyncThunk("auth/persistSession", async ({ token, user = null }) => {
     await AsyncStorage.setItem(TOKEN_STORAGE_KEY, token);
     return { token, user };
   }
