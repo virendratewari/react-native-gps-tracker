@@ -14,7 +14,6 @@ import {
   selectIsAuthHydrated,
   selectIsSignedIn,
 } from "./src/store/authSlice";
-import { AppProvider } from "./src/context/AppContext";
 import AccountScreen from "./src/screens/AccountScreen";
 import SigninScreen from "./src/screens/SigninScreen";
 import SignupScreen from "./src/screens/SignupScreen";
@@ -126,10 +125,8 @@ export default function App() {
   return (
     <Provider store={store}>
       <SafeAreaProvider>
-        <AppProvider>
-          <StatusBar style="dark" />
-          <RootNavigator />
-        </AppProvider>
+        <StatusBar style="dark" />
+        <RootNavigator />
       </SafeAreaProvider>
     </Provider>
   );
