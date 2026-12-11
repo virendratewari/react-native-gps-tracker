@@ -1,0 +1,15 @@
+cd /home/vtewari/projects/tracks
+npm run android
+------------------------------------------------------
+Analyzed config.ini:L60-90
+Ran check if Android Emulator is running
+Edited config.ini
+Analyzed config.ini:L70-76
+
+Updated [config.ini](file:///home/vtewari/.android/avd/Pixel_8_API_34.avd/config.ini#L72-L73) for `Pixel_8_API_34` (verified no emulator/QEMU process was running):
+
+* `hw.gpu.mode=auto` → `hw.gpu.mode=swiftshader_indirect`
+
+The next time you launch `Pixel_8_API_34` from Android Studio, it will use software rendering and bypass the NVIDIA OpenGL/Vulkan path that triggered the freeze.
+
+If you find software rendering too slow later and want to test hardware acceleration without Vulkan, we can switch `hw.gpu.mode` back to `auto` and create `/home/vtewari/.android/advancedFeatures.ini` with `Vulkan = off` and `GLDirectMem = on`.
