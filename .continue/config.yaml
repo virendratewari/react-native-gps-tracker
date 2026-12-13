@@ -1,0 +1,117 @@
+name: tracks
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen Coder 14B
+    provider: ollama
+    model: qwen2.5-coder:14b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 32768
+      maxTokens: 4096
+    requestOptions:
+      timeout: 120
+
+  - name: DeepSeek R1 14B
+    provider: ollama
+    model: deepseek-r1:14b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+    defaultCompletionOptions:
+      contextLength: 32768
+      maxTokens: 8192
+    requestOptions:
+      timeout: 180
+
+  - name: Qwen Coder 7B
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://localhost:11434
+    roles:
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 32768
+      maxTokens: 4096
+    requestOptions:
+      timeout: 120
+
+  - name: Qwen Coder 1.5B Autocomplete
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    apiBase: http://localhost:11434
+    roles:
+      - autocomplete
+    defaultCompletionOptions:
+      contextLength: 8192
+      maxTokens: 256
+    autocompleteOptions:
+      debounceDelay: 120
+      maxPromptTokens: 1024
+      prefixPercentage: 0.8
+      onlyMyCode: true
+      useCache: true
+      useImports: true
+    requestOptions:
+      extraBodyProperties:
+        think: false
+
+  - name: Nomic Embed Text
+    provider: ollama
+    model: nomic-embed-text
+    apiBase: http://localhost:11434
+    roles:
+      - embed
+
+  - name: GPT-4o Fallback
+    provider: openai
+    model: gpt-4o
+    apiKey: "${{ secrets.OPENAI_API_KEY }}"
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 128000
+      maxTokens: 4096
+
+context:
+  - provider: codebase
+    params:
+      nRetrieve: 20
+      nFinal: 8
+  - provider: folder
+  - provider: file
+  - provider: open
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+  - provider: web
+
+docs:
+  - name: Continue
+    startUrl: https://docs.continue.dev/intro
+  - name: Expo
+    startUrl: https://docs.expo.dev/
+  - name: React Native
+    startUrl: https://reactnative.dev/docs/getting-started
+  - name: React Navigation
+    startUrl: https://reactnavigation.org/docs/getting-started
+  - name: Redux Toolkit
+    startUrl: https://redux-toolkit.js.org/
+
+mcpServers:
+  - name: filesystem
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem"
+      - "."
+    cwd: .
+    connectionTimeout: 30000

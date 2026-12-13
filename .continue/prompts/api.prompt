@@ -1,0 +1,19 @@
+---
+name: api
+description: Add or change an RTK Query endpoint for Tracks
+invokable: true
+---
+
+Implement or diagnose an RTK Query endpoint for the Tracks app.
+
+Requirements:
+- Extend the appropriate injected API slice or `baseApi.js`.
+- Preserve `EXPO_PUBLIC_API_URL` and platform base URL behavior.
+- Add Authorization through the shared base query.
+- Normalize response shapes with `transformResponse` where needed.
+- Add cache tags for new Track or Profile data.
+- Update affected mutations and invalidations.
+- Preserve central 401 handling.
+- Update API documentation and memory if the contract changes.
+
+{{{ input }}}

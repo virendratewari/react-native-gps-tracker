@@ -1,0 +1,22 @@
+---
+name: doc
+description: Update Tracks project documentation
+invokable: true
+---
+
+Update documentation for the requested change.
+
+Synchronize as appropriate:
+- `README.md`
+- `.continue/docs/tech-stack.md`
+- `.continue/memory/active-context.md`
+- `.continue/memory/system-patterns.md`
+- `.env` examples
+
+Rules:
+- Document verified behavior, not aspirational behavior.
+- Do not copy secrets or credentials.
+- Keep commands reproducible and platform-specific details accurate.
+- Remove stale instructions when behavior changes.
+
+{{{ input }}}

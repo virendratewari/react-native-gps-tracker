@@ -1,0 +1,20 @@
+---
+name: review
+description: Review a Tracks app change for React Native bugs and regressions
+invokable: true
+---
+
+Review the provided diff or code for correctness.
+
+Focus:
+- React hooks and component lifecycle
+- Navigation route names and params
+- Redux selector/slice behavior
+- RTK Query cache tags and request state
+- Auth persistence and 401 handling
+- Expo and Android/iOS platform issues
+- Loading, error, validation, and accessibility behavior
+
+Report only actionable findings with file and line references. If no bugs are found, say so clearly.
+
+{{{ input }}}

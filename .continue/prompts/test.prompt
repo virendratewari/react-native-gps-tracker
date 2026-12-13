@@ -1,0 +1,21 @@
+---
+name: test
+description: Plan or implement focused validation for Tracks code
+invokable: true
+---
+
+Create focused tests or validation for the requested behavior.
+
+For test implementation:
+- Prefer the smallest test scope and existing project conventions.
+- Do not add a framework unless the project would benefit and the dependency is intentional.
+- Cover the behavior that would fail without the change.
+- Include loading/error/platform edge cases where relevant.
+
+For validation without tests:
+- Run `node --check` on changed JavaScript files.
+- For Expo dependency/config changes, run `npx expo-doctor`.
+- For UI changes, run Android or web validation when available.
+- Report exactly what was run and the result.
+
+{{{ input }}}

@@ -1,0 +1,19 @@
+---
+name: location
+description: Add or fix Expo location and route recording behavior
+invokable: true
+---
+
+Implement or diagnose location tracking using Expo Location and Redux.
+
+Requirements:
+- Inspect `app.json` location plugin configuration.
+- Use `locationSlice.js` for recording state and collected points.
+- Request foreground permission before starting tracking.
+- Clean up location subscriptions and timers.
+- Preserve the track location shape used by `tracksApi.js`.
+- Disable or explain unavailable controls while permission/loading work is pending.
+- Keep Android, iOS, emulator, physical-device, and web differences explicit.
+- Do not add background tracking until permissions and lifecycle behavior are designed.
+
+{{{ input }}}

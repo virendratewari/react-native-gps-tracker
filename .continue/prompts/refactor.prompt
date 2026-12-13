@@ -1,0 +1,17 @@
+---
+name: refactor
+description: Refactor Tracks code without changing behavior
+invokable: true
+---
+
+Refactor the requested code in `tracks` while preserving behavior.
+
+Requirements:
+- Use existing hooks, selectors, API slices, utilities, and UI patterns.
+- Keep changes focused and avoid dependency or architecture drift.
+- Improve duplication or state boundaries only where it reduces risk.
+- Preserve route names, API tags, AsyncStorage behavior, and public exports.
+- Add no speculative features.
+- Run the smallest applicable syntax or Expo validation.
+
+{{{ input }}}

@@ -1,0 +1,17 @@
+---
+name: fix
+description: Diagnose a React Native, Expo, Redux, RTK Query, or navigation error
+invokable: true
+---
+
+Analyze this Tracks app error and produce a minimal, complete fix.
+
+Error or stack trace:
+{{{ input }}}
+
+Instructions:
+1. Identify the exact component, hook, API, or lifecycle cause.
+2. Account for Expo and React Native platform differences.
+3. Preserve existing Redux, RTK Query, and navigation conventions.
+4. Make the smallest surgical edit that fixes the root cause.
+5. Identify validation commands and state the expected behavior.

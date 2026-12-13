@@ -161,8 +161,14 @@ tracks/
 └── src/
     ├── components/
     │   └── AuthForm.js           # Shared sign-in / sign-up form
-    ├── context/
-    │   └── AppContext.js         # Auth state and tracks state provider
+    ├── store/
+    │   ├── api/                  # Shared RTK Query API and feature endpoints
+    │   ├── authSlice.js          # JWT persistence and auth state
+    │   ├── locationSlice.js      # Recording state and route points
+    │   └── store.js              # Redux Toolkit store
+    ├── utils/
+    │   ├── formatTrackStats.js   # Distance, duration, and point formatting
+    │   └── getApiErrorMessage.js # Human-readable RTK Query errors
     └── screens/
         ├── AccountScreen.js
         ├── SigninScreen.js
